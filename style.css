@@ -1,0 +1,454 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #19cbb5;
+    color: #242323;
+    font-family: "Trebuchet MS", sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.topbar {
+    min-height: 75px;
+    padding: 15px 5%;
+    background: #20252a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 5px solid #171717;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: #ff9bbd;
+    letter-spacing: 1px;
+}
+
+.version {
+    font-size: 12px;
+    color: #d5d5d5;
+    letter-spacing: 2px;
+}
+
+.status {
+    background: #333;
+    padding: 10px 15px;
+    border: 2px solid #111;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 35px 15px 25px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.intro h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 1000;
+    text-shadow: 3px 3px 0 #f7a6c6;
+}
+
+.intro p:last-child {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* WORKBENCH */
+
+.workbench {
+    width: min(1100px, 94%);
+    margin: 10px auto 50px;
+    padding: 20px;
+    background: #f6d3a6;
+    border: 5px solid #252525;
+    border-radius: 20px;
+    box-shadow: 10px 12px 0 #252525;
+}
+
+.bench-label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 8px;
+    border-bottom: 3px solid #252525;
+}
+
+/* SCENE */
+
+.board-scene {
+    width: 100%;
+    margin: 15px auto;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e9a96e, #c67b50);
+    border: 4px solid #252525;
+    border-radius: 15px;
+}
+
+#circuit {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* BREADBOARD HOLES */
+
+.hole {
+    fill: #aaa99c;
+    stroke: #68675f;
+    stroke-width: 1.5;
+}
+
+/* LED */
+
+.led-light {
+    transition: fill 0.3s, filter 0.3s;
+    fill: #702c40;
+}
+
+#led.on .led-light {
+    fill: #ff4c8b;
+    filter: url(#glow);
+}
+
+/* SWITCH */
+
+#switch {
+    cursor: pointer;
+    outline: none;
+}
+
+#switchButton {
+    transition: transform 0.15s ease;
+}
+
+#switch.pressed #switchButton {
+    transform: translateY(17px);
+    fill: #a92344;
+}
+
+/* APOLOGY MESSAGE */
+
+.hidden {
+    display: none;
+}
+
+#apologyMessage {
+    animation: messagePop 0.6s ease forwards;
+}
+
+@keyframes messagePop {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INSTRUCTIONS */
+
+.instructions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* MAIN BUTTON */
+
+.activate-button {
+    display: block;
+    margin: 20px auto;
+    padding: 16px 35px;
+    background: #ff477e;
+    border: 4px solid #222;
+    border-radius: 14px;
+    box-shadow: 5px 6px 0 #222;
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.activate-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 9px 0 #222;
+}
+
+.activate-button:active {
+    transform: translateY(4px);
+    box-shadow: 2px 2px 0 #222;
+}
+
+/* DIAGNOSTICS */
+
+.diagnostics {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 18px;
+    background: #252525;
+    border-radius: 12px;
+    color: white;
+}
+
+.diagnostics div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: center;
+}
+
+.diagnostics span {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.diagnostics strong {
+    color: #ff9bbd;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .version {
+        width: 100%;
+    }
+
+    .workbench {
+        padding: 10px;
+    }
+
+    .instructions {
+        flex-direction: column;
+    }
+}
+
+/* CAMERA ZOOM */
+
+#circuit {
+    transform-box: view-box;
+    transform-origin: 70% 52%;
+    transition: transform 2.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.board-scene.zooming #circuit {
+    transform: scale(4.5);
+}
+
+/* APOLOGY WINDOW */
+
+.apology-window {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(25, 12, 27, .88);
+    backdrop-filter: blur(8px);
+}
+
+.apology-window.hidden {
+    display: none;
+}
+
+.popup-card {
+    width: min(520px, 100%);
+    padding: 35px 25px;
+    background: #ffe2cf;
+    border: 5px solid #252525;
+    border-radius: 25px;
+    box-shadow: 10px 12px 0 #111;
+    text-align: center;
+    position: relative;
+    animation: popupAppear .6s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(.65) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.popup-tag {
+    color: #b33b68;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.popup-heart {
+    font-size: 65px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+.popup-card h2 {
+    font-size: clamp(25px, 5vw, 34px);
+    margin: 15px 0;
+    color: #282020;
+}
+
+.popup-card p {
+    line-height: 1.7;
+    color: #674b4b;
+    margin: 12px 0;
+}
+
+.choice-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 30px 0 15px;
+    min-height: 65px;
+}
+
+.yes-button,
+.no-button {
+    padding: 14px 30px;
+    border: 4px solid #252525;
+    border-radius: 13px;
+    box-shadow: 4px 5px 0 #252525;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.yes-button {
+    background: #ff477e;
+    color: white;
+}
+
+.no-button {
+    background: #e0d4d4;
+    color: #252525;
+    position: relative;
+    z-index: 2;
+    transition: left .2s, top .2s;
+}
+
+.time-button {
+    background: transparent;
+    border: none;
+    color: #81516a;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.popup-footer {
+    margin-top: 25px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #b33b68;
+}
+
+/* YES SCREEN */
+
+.success-heart {
+    font-size: 85px;
+    animation: heartbeat .9s infinite;
+}
+
+#successContent h2 {
+    color: #e83e7d;
+}
+
+#successContent h3 {
+    color: #df3674;
+    margin-top: 20px;
+}
+
+.signature {
+    font-weight: bold;
+    color: #bd3d77 !important;
+}
+
+/* TIME MESSAGE */
+
+.time-message {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    background: #251626;
+    color: #ffc1dc;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.time-message.hidden {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    .popup-card {
+        padding: 25px 15px;
+    }
+
+    .choice-area {
+        gap: 15px;
+    }
+}
